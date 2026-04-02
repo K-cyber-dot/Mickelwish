@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Birthday Surprise </title>
+
+<!-- Professional Fonts: Crimson Text for the Letter, Dancing Script for Titles -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com" rel="stylesheet">
+
+<style>
+:root {
+  --primary-pink: #ff4d8d;
+  --pink2:#ff85a2;
+  --parchment: #fdf1d6;
+  --wood: #5d4037;
+  --wood-light: #8d6e63;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(-45deg,#ffd6e8,#ffe4ec,#ffc1d3,#ff85a2);
+  background-size:400% 400%;
+  animation:bgMove 10s infinite ease;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  overflow: hidden;
+  perspective: 2000px;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.top-heading {
+  font-family: 'Dancing Script';
+  font-size: 3.2em;
+  color: white;
+  text-shadow:0 0 10px var(--primary-pink), 0 0 20px rgba(0,0,0,0.2);
+  margin-top: 20px;
+  position: relative;
+  z-index: 300; /* Stays above the scroll */
+}
+
+
+.container {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  height:75vh;
+  transition: opacity 0.5s;
+}
+
+/* ================= 💌 ENVELOPE ================= */
+.envelope-wrapper {
+  width:280px;
+  height:180px;
+  cursor:pointer;
+  perspective:1000px;
+  margin-top: 40px;
+}
+
+.envelope {
+  width:100%;
+  height:100%;
+  background: white;
+  border-radius:12px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.15);
+  position:relative;
+}
+
+.flap {
+  position:absolute;
+  top:0;
+  border-left:140px solid transparent;
+  border-right:140px solid transparent;
+  border-top:100px solid #ff85a2;
+  transform-origin:top;
+  transition:.6s;
+  z-index:10;
+}
+
+.pocket {
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#fff;
+  clip-path: polygon(0% 40%, 50% 75%, 100% 40%, 100% 100%, 0% 100%);
+  z-index: 5;
+  border-radius: 0 0 12px 12px;
+}
+
+.sticker {
+  position:absolute;
+  width:180px;
+  left:50px;
+  top:20px;
+  opacity:0;
+  transform:translateY(20px);
+  transition: 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 2;
+}
+
+.opened .flap { transform: rotateX(180deg); z-index: 1; }
+.opened .sticker { opacity:1; transform:translateY(-80px) scale(1.1); }
+
+/* ================= 📜 THE GRAND SCROLL ================= */
+.scroll-container {
+  position: fixed;
+  top: 65%; 
+  left: 50%;
+  transform: translate(-50%, -50%) rotateX(5deg);
+  width: 95%;
+  max-width: 500px; /* Wider Scroll */
+  height: 0; 
+  opacity: 0;
+  transition: height 1.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+}
+
+.scroll-container.reveal {
+  opacity: 1;
+  height: 80vh; /* Taller Scroll to show full content */
+}
+
+.rod {
+  width: 104%;
+  margin-left: -2%;
+  height: 35px;
+  background: linear-gradient(to bottom, var(--wood), var(--wood-light), var(--wood));
+  border-radius: 30px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  z-index: 600;
+  flex-shrink: 0;
+}
+
+.scroll-body {
+  flex-grow: 1;
+  background: var(--parchment);
+  background-image: url('https://www.transparenttextures.com'), 
+                    linear-gradient(to bottom, rgba(0,0,0,0.08), transparent 15%, transparent 85%, rgba(0,0,0,0.08));
+  padding: 40px 30px;
+  overflow-y: auto; /* Allow reading full content */
+  box-shadow: inset 0 0 60px rgba(0,0,0,0.1);
+  scrollbar-width: none; /* Hide scrollbar for clean look */
+}
+
+.scroll-body::-webkit-scrollbar { display: none; } /* Hide scrollbar Chrome */
+
+#scrollHeader {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.5em;
+  color: var(--wood);
+  margin: 0 0 20px 0;
+  border-bottom: 2px solid rgba(141, 110, 99, 0.3);
+}
+
+#typedText {
+  font-family: 'Crimson Text', serif; /* Professional reading font */
+  font-size: 1.4em;
+  color: #3e2723;
+  line-height: 1.6;
+  text-align: left;
+  white-space: pre-line;
+  padding-bottom: 30px;
+}
+
+/* ✨ Pulse Hint */
+.click-hint {
+  margin-top: 40px;
+  font-size: 1.1em;
+  color: rgb(197, 89, 89);
+  background: rgba(90, 173, 247, 0.2);
+  padding: 12px 25px;
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+  animation: hintPulse 2s infinite;
+  cursor: pointer;
+}
+
+@keyframes hintPulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 white; }
+  50% { transform: scale(1.05); box-shadow: 0 0 20px rgba(255,255,255,0.4); }
+  100% { transform: scale(1); }
+}
+
+.heart { position: fixed; bottom: -10%; animation: floatUp linear infinite; z-index: 1; }
+@keyframes floatUp {
+  0% {transform: translateY(0); opacity:0;}
+  20% {opacity:1;}
+  100% {transform: translateY(-110vh); opacity:0;}
+}
+
+.restart-btn {
+  padding: 12px 30px;
+  background: var(--wood);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: 'Poppins';
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-heading">Happy Birthday Angel... 🎉</div>
+
+<div class="container" id="mainUI">
+  <div class="envelope-wrapper" id="wrapper" onclick="openEnvelope()">
+    <div class="flap"></div>
+    <div class="envelope">
+      <div class="pocket"></div>
+      <img src="IMG1.jpeg" class="sticker" id="img" alt="Birthday Image">
+    </div>
+  </div>
+  <div class="click-hint" id="hint">✨  👆CLICK TO UNWRAP THE MAGIC ✨</div>
+</div>
+
+<!-- 📜 THE GRAND SCROLL -->
+<div class="scroll-container" id="scroll">
+  <div class="rod"></div>
+  <div class="scroll-body" id="scrollBody">
+    <h1 id="scrollHeader">A Special Message ❤️</h1>
+    <div id="typedText"></div>
+    <button class="restart-btn" onclick="location.reload()">Read Again ❤️</button>
+  </div>
+  <div class="rod"></div>
+</div>
+
+<!-- ✅ AUDIO FILES -->
+<audio id="paperSound" src="scrollsound.mp3"></audio>
+<audio id="bgMusic" src="devadhai.mp3.mp3"></audio>
+
+<script>
+const wrapper = document.getElementById("wrapper");
+const img = document.getElementById("img");
+const scroll = document.getElementById("scroll");
+const hint = document.getElementById("hint");
+const sound = document.getElementById("paperSound");
+const music = document.getElementById("bgMusic");
+const mainUI = document.getElementById("mainUI");
+const scrollBody = document.getElementById("scrollBody");
+
+let isOpened = false;
+
+function openEnvelope() {
+  if(isOpened) return;
+  isOpened = true;
+
+  wrapper.classList.add("opened");
+  hint.style.display = "none";
+
+  setTimeout(() => {
+    img.style.transform = "translateY(-140px) scale(1.6)";
+  }, 1000);
+
+  setTimeout(() => {
+    mainUI.style.opacity = "0";
+    scroll.classList.add("reveal");
+
+    if(sound) sound.play();
+    if(music) music.play(); // 🎶 SONG STARTS HERE
+
+    setTimeout(typeText, 1200);
+  }, 3500);
+}
+    
+
+
+function typeText() {
+  const text = `💖
+Happy Birthday Beu… 🎂🤍
+
+Indha message start panna romba easy illa… 😔
+Aana un birthday vandha udane… en mind la vandhadhu nee dhaan, Buela. 💭💙
+
+Un kooda irundha naal la…
+Time romba fast ah pogum… ⏳✨
+Ippo nee illa na…
+Adhe time romba slow ah pogudhu. 🕰️💭
+
+Romba per vandhu pogalaam life la…
+Aana sila per vandha apram…
+Avanga pona gap ah yaarum fill panna mudiyadhu. 💔
+Buela… nee apdi dhaan. 🤍
+
+Unna marakkanum nu try panninen…
+Busy aanaen…
+Sirikka try panninen… 🙂
+Ellam normal madhiri nadanthen…
+
+Aana night aana udane… 🌙
+Ellam thirumbi nee dhaan. 💭
+
+Un voice… 🎶
+Un “seri vidu”…
+Un kovam… 😠
+Un care… 🤍
+
+Idhellam ipo memories ah irukku… 📸
+Aana enaku adhu innum present madhiri dhaan feel aagudhu. 💙
+
+Namma last ah pesina naal…
+Naan strong ah irundhen nu nee nenachirupaa…
+Aana adhu dhaan naan romba weak ah irundha naal. 😞
+
+Sila vaarthai sollala…
+Sila feelings kaamikala…
+Athu dhaan ipo romba weight ah irukku. 🥺
+
+Un life la naan ippo illa nu puriyum, Buela…
+Aana en life la nee illa nu accept panna dhaan kashtam. 💔
+
+Nee happy ah irukanum… 😊
+Adhu dhaan naan daily yosikkara oru wish. 🌸
+
+Aana oru chinna selfish thought…
+Indha naal la…
+Oru nimisham kooda…
+Nee enna nyabagam pannikitta… 💭
+Adhu dhaan enaku innum oru periya gift. 🎁
+
+Because Buela…
+Namma mudinjudhu nu sollitu ponaalum…
+En kitta innum mudiyala. 💔
+
+Buela…you learned to live without me,but 
+I’m still learning how to breathe without you. 🫀
+
+Happy Birthday….My Dream 🤍✨
+Stay happy always 💞✨`;
+
+  let i = 0;
+  const target = document.getElementById("typedText");
+  target.innerHTML = ""; 
+
+  function typing() {
+    if (i < text.length) {
+      target.innerHTML += text.charAt(i);
+      i++;
+      
+      // AUTO-SCROLL DOWN as it types so the reader sees the latest words
+      scrollBody.scrollTop = scrollBody.scrollHeight;
+      
+      setTimeout(typing, 30);
+    }
+  }
+  typing();
+}
+
+/* Background Hearts */
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.innerHTML=["❤️","💖","✨"][Math.floor(Math.random()*3)];
+  heart.className="heart";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=Math.random()*15+15+"px";
+  heart.style.animationDuration=Math.random()*3+3+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},450);
+</script>
+
+</body>
+</html>
